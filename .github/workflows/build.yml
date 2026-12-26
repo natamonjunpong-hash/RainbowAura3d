@@ -1,4 +1,4 @@
-
+```yaml
 name: Build Rainbow Aura 3D
 
 on:
@@ -21,12 +21,14 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Gradle
+      - name: Set up Gradle 8.8
         uses: gradle/actions/setup-gradle@v4
 
       - name: Build mod
         working-directory: RainbowAura_3D_NewGitHub/ra_new
-        run: gradle build --no-daemon
+        run: |
+          gradle wrapper --gradle-version 8.8
+          ./gradlew build --no-daemon
 
       - name: Upload JAR
         uses: actions/upload-artifact@v4
@@ -34,3 +36,4 @@ jobs:
           name: RainbowAura-Forge-1.20.1
           path: RainbowAura_3D_NewGitHub/ra_new/build/libs/*.jar
           if-no-files-found: error
+```
