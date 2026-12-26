@@ -20,11 +20,13 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+    
       - name: Build mod
+        working-directory: RainbowAura_3D_NewGitHub/ra_new
         run: |
-          cd RainbowAura_3D_NewGitHub/ra_new
-          gradle wrapper
+          gradle wrapper --gradle-version 8.8
           ./gradlew build --no-daemon
+
 
       - name: Upload JAR
         uses: actions/upload-artifact@v4
